@@ -8,7 +8,7 @@ import { resolve } from 'path';
 
 const USERNAME = 'Gogo200202';
 const GRAPHQL = 'https://leetcode.com/graphql';
-const STATS_API = 'https://leetcode-stats-six.vercel.app/api';
+const STATS_URL = 'https://leetcard.jacoblin.cool/Gogo200202?theme=dark&font=Noto%20Sans%20Yi&ext=heatmap';
 const QUERY = `
 query userBadges($username: String!) {
   matchedUser(username: $username) {
@@ -53,8 +53,7 @@ async function fetchBadges() {
 }
 
 async function fetchStatsSvg() {
-  const url = `${STATS_API}?username=${USERNAME}&theme=dark`;
-  const res = await fetch(url, {
+  const res = await fetch(STATS_URL, {
     headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) badges-page' },
   });
   if (!res.ok) throw new Error(`stats fetch failed: ${res.status}`);
